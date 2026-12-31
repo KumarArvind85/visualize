@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  collector:
+    image: otel/opentelemetry-collector:0.88.0
+    container_name: loopviz-collector
+    command: ["--config=/etc/otel-collector-config.yml"]
+    volumes:
+      - ./collector-config.yml:/etc/otel-collector-config.yml
+    ports:
+      - "127.0.0.1:4317:4317"   # OTLP gRPC receiver
+      - "127.0.0.1:4318:4318"   # OTLP HTTP receiver
+    networks:
+      - loopviz
+    environment:
+      - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-http://langfuse-web:3000}
+      - LANGFUSE_PROJECT_ID=${LANGFUSE_PROJECT_ID}
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY}
+    depends_on:
+      - tempo
+    restart: unless-stopped
+
+  tempo:
+    image: grafana/tempo:2.3.0
+    container_name: loopviz-tempo
+    command: [ "-config.file=/etc/tempo.yml" ]
+    volumes:
+      - ./tempo-config.yml:/etc/tempo.yml
+      - tempo-data:/var/tempo
+    ports:
+      - "127.0.0.1:3200:3200"   # tempo
+    networks:
+      - loopviz
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: loopviz-grafana
+    ports:
+      - "127.0.0.1:3001:3000"
+    networks:
+      - loopviz
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana-datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml
+      - ./grafana-dashboard.yml:/etc/grafana/provisioning/dashboards/dashboard.yml
+    restart: unless-stopped
+    depends_on:
+      - tempo
+
+volumes:
+  tempo-data:
+  grafana-data:
+
+networks:
+  loopviz:
+    external: true

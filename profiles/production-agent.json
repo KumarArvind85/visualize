@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "production-agent",
+  "source": {
+    "adapter": "native-otlp",
+    "sdk": "opentelemetry-python",
+    "harness": "python",
+    "agent": "my-agent"
+  },
+  "export": {
+    "endpoint": "https://otel-collector.example.com:4318",
+    "protocol": "http/protobuf",
+    "serviceName": "my-agent-prod",
+    "credentialRef": "env:OTEL_EXPORTER_CREDENTIALS"
+  },
+  "capture": {
+    "content": "metadata-only",
+    "attributes": true,
+    "events": false
+  },
+  "sampling": {
+    "probability": 0.1,
+    "sampler": "parentbased"
+  }
+}

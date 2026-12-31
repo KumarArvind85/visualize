@@ -1,0 +1,47 @@
+[
+  {
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "spanId": "00f067aa0ba902b7",
+    "parentSpanId": null,
+    "startTimeUnixNano": "1704067200000000000",
+    "endTimeUnixNano": "1704067201000000000",
+    "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.model.name": "gpt-4",
+      "gen_ai.request.model": "gpt-4",
+      "gen_ai.user.id": "user-123",
+      "http.status_code": 200,
+      "gen_ai.usage.input_tokens": 150,
+      "gen_ai.usage.output_tokens": 42
+    }
+  },
+  {
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "spanId": "00f067aa0ba902b8",
+    "parentSpanId": "00f067aa0ba902b7",
+    "startTimeUnixNano": "1704067201100000000",
+    "endTimeUnixNano": "1704067202000000000",
+    "attributes": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.request.model": "web_search",
+      "tool.name": "web_search",
+      "tool.status": "success"
+    }
+  },
+  {
+    "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "spanId": "00f067aa0ba902b9",
+    "parentSpanId": "00f067aa0ba902b7",
+    "startTimeUnixNano": "1704067202100000000",
+    "endTimeUnixNano": "1704067203000000000",
+    "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.model.name": "gpt-4",
+      "gen_ai.request.model": "gpt-4",
+      "gen_ai.user.id": "user-123",
+      "http.status_code": 200,
+      "gen_ai.usage.input_tokens": 250,
+      "gen_ai.usage.output_tokens": 85
+    }
+  }
+]

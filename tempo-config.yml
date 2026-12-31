@@ -1,0 +1,27 @@
+auth:
+  enabled: false
+server:
+  http_listen_port: 3200
+distributor:
+  rate_limit_enabled: false
+ingester:
+  lifecycler:
+    ring:
+      replication_factor: 1
+  max_block_duration: 5m
+compactor:
+  compaction:
+    compacted_block_retention: 10m
+storage:
+  trace:
+    backend: local
+    local:
+      path: /var/tempo/traces
+    wal:
+      path: /var/tempo/wal
+querier:
+  max_concurrent_queries: 10
+query_frontend:
+  compress_responses: true
+usage_report:
+  enabled: false

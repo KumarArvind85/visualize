@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Loopviz Profile Schema",
+  "description": "Configuration schema for OpenTelemetry tracing profiles with Loopviz",
+  "type": "object",
+  "required": ["version", "id", "source", "export"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "description": "Profile schema version",
+      "minimum": 1,
+      "examples": [1]
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique profile identifier",
+      "pattern": "^[a-z0-9\\-_]+$",
+      "examples": ["local-demo", "production-agent"]
+    },
+    "source": {
+      "type": "object",
+      "description": "Instrumentation source configuration",
+      "required": ["adapter", "sdk", "harness", "agent"],
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "description": "Instrumentation adapter type",
+          "enum": ["native-otlp", "opentelemetry", "langchain", "llamaindex", "custom"],
+          "examples": ["native-otlp"]
+        },
+        "sdk": {
+          "type": "string",
+          "description": "SDK identifier (must be from versioned capability catalog)",
+          "examples": ["custom", "opentelemetry-python", "opentelemetry-node"]
+        },
+        "harness": {
+          "type": "string",
+          "description": "Harness/runtime identifier",
+          "examples": ["custom", "python", "nodejs", "docker"]
+        },
+        "agent": {
+          "type": "string",
+          "description": "Agent or application identifier",
+          "examples": ["demo", "my-agent", "copilot"]
+        }
+      }
+    },
+    "export": {
+      "type": "object",
+      "description": "Export endpoint configuration",
+      "required": ["endpoint", "protocol", "serviceName"],
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "description": "OTLP export endpoint URL",
+          "format": "uri",
+          "examples": ["http://127.0.0.1:4318", "https://otel-collector.example.com"]
+        },
+        "protocol": {
+          "type": "string",
+          "description": "Export protocol",
+          "enum": ["http/protobuf", "http/json", "grpc"],
+          "examples": ["http/protobuf"]
+        },
+        "serviceName": {
+          "type": "string",
+          "description": "OpenTelemetry service name",
+          "examples": ["demo-agent", "my-application"]
+        },
+        "credentialRef": {
+          "type": "string",
+          "description": "Reference to credential store (not embedded secret)",
+          "examples": ["env:OTEL_EXPORTER_OTLP_HEADERS", "vault:otel-credentials"]
+        }
+      }
+    },
+    "capture": {
+      "type": "object",
+      "description": "Content capture configuration",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "Content capture level",
+          "enum": ["none", "metadata-only", "redacted", "full"],
+          "default": "none",
+          "examples": ["none"]
+        },
+        "attributes": {
+          "type": "boolean",
+          "description": "Capture span attributes",
+          "default": false
+        },
+        "events": {
+          "type": "boolean",
+          "description": "Capture span events",
+          "default": false
+        }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "description": "Trace sampling configuration",
+      "properties": {
+        "probability": {
+          "type": "number",
+          "description": "Sampling probability (0.0 to 1.0)",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1,
+          "examples": [1, 0.1]
+        },
+        "sampler": {
+          "type": "string",
+          "description": "Sampler type",
+          "enum": ["always_on", "always_off", "traceidratio", "parentbased"],
+          "default": "traceidratio",
+          "examples": ["traceidratio"]
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "version": 1,
+      "id": "local-demo",
+      "source": {
+        "adapter": "native-otlp",
+        "sdk": "custom",
+        "harness": "custom",
+        "agent": "demo"
+      },
+      "export": {
+        "endpoint": "http://127.0.0.1:4318",
+        "protocol": "http/protobuf",
+        "serviceName": "demo-agent"
+      },
+      "capture": {
+        "content": "none"
+      },
+      "sampling": {
+        "probability": 1
+      }
+    }
+  ]
+}

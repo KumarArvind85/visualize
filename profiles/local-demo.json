@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "local-demo",
+  "source": {
+    "adapter": "native-otlp",
+    "sdk": "custom",
+    "harness": "custom",
+    "agent": "demo"
+  },
+  "export": {
+    "endpoint": "http://127.0.0.1:4318",
+    "protocol": "http/protobuf",
+    "serviceName": "demo-agent"
+  },
+  "capture": {
+    "content": "none"
+  },
+  "sampling": {
+    "probability": 1,
+    "sampler": "always_on"
+  }
+}

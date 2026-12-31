@@ -1,0 +1,25 @@
+{
+  "name": "loopviz-starter",
+  "version": "1.0.0",
+  "description": "Local-development OpenTelemetry tracing starter with Langfuse, Grafana, and Tempo",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "smoke": "node ./smoke.mjs",
+    "transform": "node ./span-to-graph.mjs ./sample-spans.json",
+    "test": "node --test ./span-to-graph.test.mjs ./smoke.test.mjs"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.7.0",
+    "@opentelemetry/sdk-trace-node": "^0.45.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.39.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.45.0",
+    "@opentelemetry/resources": "^0.45.0",
+    "@opentelemetry/semantic-conventions": "^1.21.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.12.0"
+  }
+}
